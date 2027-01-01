@@ -864,9 +864,9 @@ def inject_glass_css( ) -> None:
 			background: transparent;
 		}
 
-		/* Match button fills and borders to the existing Clear Messages button. */
+		/* Swap the established input and button surface colors. */
 		button[data-testid^="stBaseButton-"] {
-			background: #1B1B1B !important;
+			background: #2B2926 !important;
 			color: #F1E4C7 !important;
 			border: 1px solid #565557 !important;
 			border-radius: 0.35rem;
@@ -874,47 +874,81 @@ def inject_glass_css( ) -> None:
 		}
 
 		button[data-testid^="stBaseButton-"]:hover {
-			background: #292728 !important;
-			border-color: #727365 !important;
+			background: #34312D !important;
+			border-color: #565557 !important;
 		}
 
 		button[data-testid^="stBaseButton-"]:focus-visible {
-			outline: 2px solid #727365;
+			outline: 2px solid #FFCC01;
 			outline-offset: 2px;
 		}
 
-		/* Replace pink control outlines with the application's neutral gray. */
+		/* Dark input surfaces and keep their normal borders neutral. */
 		[data-testid="stTextInput"] [data-baseweb="input"],
 		[data-testid="stTextArea"] [data-baseweb="textarea"],
 		[data-testid="stNumberInput"] [data-baseweb="input"],
 		[data-testid="stSelectbox"] [data-baseweb="select"] > div,
 		[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
 		[data-testid="stChatInput"] > div,
-		[data-testid="stChatInput"] [data-baseweb="textarea"] {
+		[data-testid="stChatInput"] [data-baseweb="textarea"],
+		[data-testid="stFileUploader"] section {
+			background: #1B1B1B !important;
 			border-color: #565557 !important;
 			box-shadow: none !important;
 		}
 
+		[data-testid="stTextInput"] [data-baseweb="input"]:hover,
 		[data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
+		[data-testid="stTextArea"] [data-baseweb="textarea"]:hover,
 		[data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within,
+		[data-testid="stNumberInput"] [data-baseweb="input"]:hover,
 		[data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
+		[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
 		[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+		[data-testid="stMultiSelect"] [data-baseweb="select"] > div:hover,
 		[data-testid="stMultiSelect"] [data-baseweb="select"] > div:focus-within,
+		[data-testid="stChatInput"]:hover > div,
 		[data-testid="stChatInput"]:focus-within > div,
-		[data-testid="stChatInput"] [data-baseweb="textarea"]:focus-within {
-			border-color: #727365 !important;
-			box-shadow: 0 0 0 1px rgba(114, 115, 101, 0.24) !important;
+		[data-testid="stChatInput"] [data-baseweb="textarea"]:hover,
+		[data-testid="stChatInput"] [data-baseweb="textarea"]:focus-within,
+		[data-testid="stFileUploader"] section:hover {
+			border-color: #FFCC01 !important;
+			box-shadow: 0 0 0 1px rgba(255, 204, 1, 0.22) !important;
+		}
+
+		[data-testid="stTextInput"] input,
+		[data-testid="stTextArea"] textarea,
+		[data-testid="stNumberInput"] input,
+		[data-testid="stChatInput"] textarea {
+			background: transparent !important;
+			color: #F1E4C7 !important;
+		}
+
+		/* Make selected and hovered tab labels and their indicator Army gold. */
+		[data-testid="stTabs"] button[aria-selected="true"],
+		[data-testid="stTabs"] button[aria-selected="true"] p,
+		[data-testid="stTabs"] button:hover,
+		[data-testid="stTabs"] button:hover p {
+			color: #FFCC01 !important;
+		}
+
+		[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+			background-color: #FFCC01 !important;
 		}
 
 		[data-testid="stSlider"] [role="slider"] {
-			background-color: #727365 !important;
-			box-shadow: 0 0 0 2px rgba(114, 115, 101, 0.45) !important;
+			background-color: #FFCC01 !important;
+			box-shadow: 0 0 0 2px rgba(255, 204, 1, 0.32) !important;
+		}
+
+		[data-testid="stSlider"] [data-testid="stThumbValue"] {
+			color: #FFCC01 !important;
 		}
 
 		input[type="checkbox"],
 		input[type="radio"],
 		input[type="range"] {
-			accent-color: #727365;
+			accent-color: #FFCC01;
 		}
 
 		/* Keep the fixed status bar consistent with the glass surfaces. */
