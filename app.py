@@ -812,14 +812,14 @@ def inject_glass_css( ) -> None:
 		[data-testid="stAppViewContainer"] {
 			background:
 				radial-gradient(ellipse 46rem 38rem at 2% 4%,
-					rgba(77, 155, 214, 0.30), transparent 72%),
+					rgba(77, 155, 214, 0.18), transparent 72%),
 				radial-gradient(ellipse 42rem 34rem at 82% 22%,
-					rgba(122, 180, 39, 0.13), transparent 74%),
+					rgba(122, 180, 39, 0.07), transparent 74%),
 				radial-gradient(ellipse 44rem 38rem at 12% 96%,
-					rgba(154, 130, 184, 0.24), transparent 72%),
+					rgba(154, 130, 184, 0.14), transparent 72%),
 				radial-gradient(ellipse 38rem 34rem at 94% 92%,
-					rgba(77, 155, 214, 0.12), transparent 76%),
-				#221F20;
+					rgba(77, 155, 214, 0.07), transparent 76%),
+				#171617;
 			background-attachment: fixed;
 		}
 
