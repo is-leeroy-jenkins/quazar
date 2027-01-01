@@ -940,18 +940,27 @@ def inject_glass_css( ) -> None:
 		}
 
 		/* Keep tab text gold when selected, hovered, or keyboard-focused. */
-		[data-testid="stTabs"] [role="tab"] {
+		[data-testid="stTabs"] [role="tab"],
+		[data-testid="stTabs"] [data-baseweb="tab"] {
 			color: #F1E4C7 !important;
 		}
 
 		[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+		[data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
 		[data-testid="stTabs"] [role="tab"]:hover,
+		[data-testid="stTabs"] [role="tab"]:hover *,
 		[data-testid="stTabs"] [role="tab"]:focus,
+		[data-testid="stTabs"] [role="tab"]:focus *,
 		[data-testid="stTabs"] [role="tab"]:focus-visible,
-		[data-testid="stTabs"] button[aria-selected="true"],
-		[data-testid="stTabs"] button:hover,
-		[data-testid="stTabs"] button:focus,
-		[data-testid="stTabs"] button:focus-visible {
+		[data-testid="stTabs"] [role="tab"]:focus-visible *,
+		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"],
+		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:hover,
+		[data-testid="stTabs"] [data-baseweb="tab"]:hover *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible * {
 			color: #FFCC01 !important;
 			-webkit-text-fill-color: #FFCC01 !important;
 		}
