@@ -15,8 +15,7 @@ base = "dark"
 # text over the primary color on selected controls and primary buttons.
 primaryColor = "#2F372F"
 
-# Official Army Black.
-backgroundColor = "#050505"
+backgroundColor = "#101010
 
 # Elevated surfaces, input controls, expanders, and secondary containers.
 secondaryBackgroundColor = "#202020"
@@ -180,8 +179,8 @@ chartDivergingColors = [
 primaryColor = "#8A7000"
 
 # Slightly darker than the main content area.
-backgroundColor = "#171617"
-secondaryBackgroundColor = "#292728"
+backgroundColor = "#101010"
+secondaryBackgroundColor = "#202020"
 textColor = "#F1E4C7"
 
 linkColor = "#FFCC01"
