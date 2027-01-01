@@ -864,25 +864,57 @@ def inject_glass_css( ) -> None:
 			background: transparent;
 		}
 
-		/* Give controls inside expanders a visible glass fill and accent border. */
-		[data-testid="stExpander"] button[data-testid^="stBaseButton-"] {
-			background: linear-gradient(135deg,
-				rgba(47, 55, 47, 0.94), rgba(35, 39, 35, 0.90));
-			color: #F1E4C7;
-			border: 1px solid rgba(255, 204, 1, 0.42);
+		/* Match button fills and borders to the existing Clear Messages button. */
+		button[data-testid^="stBaseButton-"] {
+			background: #1B1B1B !important;
+			color: #F1E4C7 !important;
+			border: 1px solid #565557 !important;
 			border-radius: 0.35rem;
-			box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+			box-shadow: none;
 		}
 
-		[data-testid="stExpander"] button[data-testid^="stBaseButton-"]:hover {
-			background: linear-gradient(135deg,
-				rgba(58, 70, 55, 0.98), rgba(42, 48, 40, 0.94));
-			border-color: rgba(255, 204, 1, 0.72);
+		button[data-testid^="stBaseButton-"]:hover {
+			background: #292728 !important;
+			border-color: #727365 !important;
 		}
 
-		[data-testid="stExpander"] button[data-testid^="stBaseButton-"]:focus-visible {
-			outline: 2px solid #FFCC01;
+		button[data-testid^="stBaseButton-"]:focus-visible {
+			outline: 2px solid #727365;
 			outline-offset: 2px;
+		}
+
+		/* Replace pink control outlines with the application's neutral gray. */
+		[data-testid="stTextInput"] [data-baseweb="input"],
+		[data-testid="stTextArea"] [data-baseweb="textarea"],
+		[data-testid="stNumberInput"] [data-baseweb="input"],
+		[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+		[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+		[data-testid="stChatInput"] > div,
+		[data-testid="stChatInput"] [data-baseweb="textarea"] {
+			border-color: #565557 !important;
+			box-shadow: none !important;
+		}
+
+		[data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
+		[data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within,
+		[data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
+		[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+		[data-testid="stMultiSelect"] [data-baseweb="select"] > div:focus-within,
+		[data-testid="stChatInput"]:focus-within > div,
+		[data-testid="stChatInput"] [data-baseweb="textarea"]:focus-within {
+			border-color: #727365 !important;
+			box-shadow: 0 0 0 1px rgba(114, 115, 101, 0.24) !important;
+		}
+
+		[data-testid="stSlider"] [role="slider"] {
+			background-color: #727365 !important;
+			box-shadow: 0 0 0 2px rgba(114, 115, 101, 0.45) !important;
+		}
+
+		input[type="checkbox"],
+		input[type="radio"],
+		input[type="range"] {
+			accent-color: #727365;
 		}
 
 		/* Keep the fixed status bar consistent with the glass surfaces. */
