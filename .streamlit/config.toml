@@ -16,10 +16,10 @@ base = "dark"
 primaryColor = "#2F372F"
 
 # Official Army Black.
-backgroundColor = "#221F20"
+backgroundColor = "#050505"
 
 # Elevated surfaces, input controls, expanders, and secondary containers.
-secondaryBackgroundColor = "#302E2F"
+secondaryBackgroundColor = "#202020"
 
 # Warm off-white reduces glare while retaining strong contrast.
 textColor = "#F1E4C7"
