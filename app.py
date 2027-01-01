@@ -917,19 +917,61 @@ def inject_glass_css( ) -> None:
 		}
 
 		[data-testid="stTextInput"] input,
-		[data-testid="stTextArea"] textarea,
-		[data-testid="stNumberInput"] input,
-		[data-testid="stChatInput"] textarea {
+		[data-testid="stNumberInput"] input {
 			background: transparent !important;
 			color: #F1E4C7 !important;
 		}
 
-		/* Make selected and hovered tab labels and their indicator Army gold. */
-		[data-testid="stTabs"] button[aria-selected="true"],
-		[data-testid="stTabs"] button[aria-selected="true"] p,
-		[data-testid="stTabs"] button:hover,
-		[data-testid="stTabs"] button:hover p {
+		/* Keep text-entry fields on the same dark surface as the chat input. */
+		[data-testid="stTextArea"] [data-baseweb="textarea"],
+		[data-testid="stTextArea"] textarea,
+		[data-testid="stChatInput"] [data-baseweb="textarea"],
+		[data-testid="stChatInput"] textarea {
+			background: #1B1B1B !important;
+			color: #F1E4C7 !important;
+		}
+
+		[data-testid="stTextArea"] textarea:hover,
+		[data-testid="stTextArea"] textarea:focus,
+		[data-testid="stChatInput"] textarea:hover,
+		[data-testid="stChatInput"] textarea:focus {
+			border-color: #FFCC01 !important;
+			outline-color: #FFCC01 !important;
+		}
+
+		/* Keep tab text gold when selected, hovered, or keyboard-focused. */
+		[data-testid="stTabs"] [role="tab"],
+		[data-testid="stTabs"] [data-baseweb="tab"] {
+			color: #F1E4C7 !important;
+		}
+
+		[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+		[data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
+		[data-testid="stTabs"] [role="tab"]:hover,
+		[data-testid="stTabs"] [role="tab"]:hover *,
+		[data-testid="stTabs"] [role="tab"]:focus,
+		[data-testid="stTabs"] [role="tab"]:focus *,
+		[data-testid="stTabs"] [role="tab"]:focus-visible,
+		[data-testid="stTabs"] [role="tab"]:focus-visible *,
+		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"],
+		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:hover,
+		[data-testid="stTabs"] [data-baseweb="tab"]:hover *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus *,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible,
+		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible * {
 			color: #FFCC01 !important;
+			-webkit-text-fill-color: #FFCC01 !important;
+		}
+
+		[data-testid="stTabs"] [role="tab"]:focus,
+		[data-testid="stTabs"] [role="tab"]:focus-visible,
+		[data-testid="stTabs"] button:focus,
+		[data-testid="stTabs"] button:focus-visible {
+			outline: 2px solid #FFCC01 !important;
+			outline-offset: 2px;
+			box-shadow: none !important;
 		}
 
 		[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
