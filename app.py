@@ -796,6 +796,67 @@ def inject_response_css( ) -> None:
 		</style>
 		""", unsafe_allow_html=True )
 
+def inject_glass_css( ) -> None:
+	"""Apply the reusable glass appearance to Streamlit surfaces.
+
+	Purpose:
+	    Adds a soft ambient background and translucent, blurred surfaces while keeping
+	    Quazar's configured Army dark theme, colors, and layout intact.
+
+	Returns:
+	    None: This function injects the application's glass-effect CSS.
+	"""
+	st.markdown( """
+		<style>
+		/* Keep the theme background visible beneath the ambient color washes. */
+		[data-testid="stAppViewContainer"],
+		[data-testid="stMain"] {
+			background:
+				radial-gradient(ellipse 42rem 34rem at 0% 0%,
+					rgba(77, 155, 214, 0.14), transparent 72%),
+				radial-gradient(ellipse 38rem 30rem at 8% 100%,
+					rgba(154, 130, 184, 0.12), transparent 74%),
+				#221F20;
+			background-attachment: fixed;
+		}
+
+		[data-testid="stHeader"] {
+			background: transparent;
+		}
+
+		/* A translucent sidebar provides the primary glass surface. */
+		[data-testid="stSidebar"] > div:first-child {
+			background: linear-gradient(145deg,
+				rgba(47, 55, 47, 0.72), rgba(23, 22, 23, 0.76));
+			backdrop-filter: blur(28px) saturate(155%);
+			-webkit-backdrop-filter: blur(28px) saturate(155%);
+			border-right: 1px solid rgba(241, 228, 199, 0.16);
+			box-shadow: inset -1px 0 rgba(255, 255, 255, 0.04);
+		}
+
+		/* Use restrained glass on explicitly bounded panels and chat messages. */
+		[data-testid="stVerticalBlockBorderWrapper"],
+		[data-testid="stExpander"],
+		[data-testid="stForm"],
+		[data-testid="stChatMessage"] {
+			background: rgba(48, 46, 47, 0.58);
+			backdrop-filter: blur(18px) saturate(135%);
+			-webkit-backdrop-filter: blur(18px) saturate(135%);
+			border-color: rgba(241, 228, 199, 0.18);
+			box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+		}
+
+		/* Keep the fixed status bar consistent with the glass surfaces. */
+		.boo-status-bar {
+			background: rgba(27, 27, 27, 0.78);
+			backdrop-filter: blur(18px) saturate(135%);
+			-webkit-backdrop-filter: blur(18px) saturate(135%);
+			border-top-color: rgba(241, 228, 199, 0.22);
+		}
+		</style>
+		""", unsafe_allow_html=True )
+
+
 def style_subheaders( ) -> None:
 	"""Style subheaders.
 	
@@ -4037,6 +4098,7 @@ st.set_page_config( page_title=cfg.APP_TITLE, layout='wide', page_icon=cfg.FAVIC
 style_subheaders( )
 st.caption( cfg.APP_SUBTITLE )
 inject_response_css( )
+inject_glass_css( )
 init_state( )
 
 # ======================================================================================
