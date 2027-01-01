@@ -11,11 +11,10 @@
 
 base = "dark"
 
-# Army Green is used as the interactive accent because Streamlit places white
-# text over the primary color on selected controls and primary buttons.
-primaryColor = "#2F372F"
+# Army Gold is used as the interactive accent for selected controls and focus states.
+primaryColor = "#FFCC01"
 
-backgroundColor = "#101010
+backgroundColor = "#101010"
 
 # Elevated surfaces, input controls, expanders, and secondary containers.
 secondaryBackgroundColor = "#202020"
@@ -174,9 +173,8 @@ chartDivergingColors = [
 
 [theme.sidebar]
 
-# Gold emphasizes selected sidebar navigation while retaining the main area's
-# more restrained Army Green controls.
-primaryColor = "#8A7000"
+# Army Gold keeps selected sidebar controls consistent with the main theme.
+primaryColor = "#FFCC01"
 
 # Slightly darker than the main content area.
 backgroundColor = "#101010"
