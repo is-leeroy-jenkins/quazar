@@ -879,7 +879,7 @@ def inject_glass_css( ) -> None:
 		}
 
 		button[data-testid^="stBaseButton-"]:focus-visible {
-			outline: 2px solid #FFCC01;
+			outline: 2px solid #565557;
 			outline-offset: 2px;
 		}
 
