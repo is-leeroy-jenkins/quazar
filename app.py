@@ -800,24 +800,31 @@ def inject_glass_css( ) -> None:
 	"""Apply the reusable glass appearance to Streamlit surfaces.
 
 	Purpose:
-	    Adds a soft ambient background and translucent, blurred surfaces while keeping
-	    Quazar's configured Army dark theme, colors, and layout intact.
+	    Adds visible ambient color, translucent blurred surfaces, and fine highlights
+	    while preserving Quazar's configured Army dark theme and existing layout.
 
 	Returns:
 	    None: This function injects the application's glass-effect CSS.
 	"""
 	st.markdown( """
 		<style>
-		/* Keep the theme background visible beneath the ambient color washes. */
-		[data-testid="stAppViewContainer"],
-		[data-testid="stMain"] {
+		/* Spread ambient color behind the page so translucent surfaces have depth. */
+		[data-testid="stAppViewContainer"] {
 			background:
-				radial-gradient(ellipse 42rem 34rem at 0% 0%,
-					rgba(77, 155, 214, 0.14), transparent 72%),
-				radial-gradient(ellipse 38rem 30rem at 8% 100%,
-					rgba(154, 130, 184, 0.12), transparent 74%),
+				radial-gradient(ellipse 46rem 38rem at 2% 4%,
+					rgba(77, 155, 214, 0.30), transparent 72%),
+				radial-gradient(ellipse 42rem 34rem at 82% 22%,
+					rgba(122, 180, 39, 0.13), transparent 74%),
+				radial-gradient(ellipse 44rem 38rem at 12% 96%,
+					rgba(154, 130, 184, 0.24), transparent 72%),
+				radial-gradient(ellipse 38rem 34rem at 94% 92%,
+					rgba(77, 155, 214, 0.12), transparent 76%),
 				#221F20;
 			background-attachment: fixed;
+		}
+
+		[data-testid="stMain"] {
+			background: transparent;
 		}
 
 		[data-testid="stHeader"] {
@@ -827,31 +834,42 @@ def inject_glass_css( ) -> None:
 		/* A translucent sidebar provides the primary glass surface. */
 		[data-testid="stSidebar"] > div:first-child {
 			background: linear-gradient(145deg,
-				rgba(47, 55, 47, 0.72), rgba(23, 22, 23, 0.76));
-			backdrop-filter: blur(28px) saturate(155%);
-			-webkit-backdrop-filter: blur(28px) saturate(155%);
-			border-right: 1px solid rgba(241, 228, 199, 0.16);
-			box-shadow: inset -1px 0 rgba(255, 255, 255, 0.04);
+				rgba(47, 55, 47, 0.52), rgba(23, 22, 23, 0.62));
+			backdrop-filter: blur(34px) saturate(165%);
+			-webkit-backdrop-filter: blur(34px) saturate(165%);
+			border-right: 1px solid rgba(241, 228, 199, 0.20);
+			box-shadow: inset -1px 0 rgba(255, 255, 255, 0.08);
 		}
 
-		/* Use restrained glass on explicitly bounded panels and chat messages. */
+		/* Apply the glass surface to Streamlit's actual expander content panel. */
+		[data-testid="stExpander"] details,
 		[data-testid="stVerticalBlockBorderWrapper"],
-		[data-testid="stExpander"],
 		[data-testid="stForm"],
-		[data-testid="stChatMessage"] {
-			background: rgba(48, 46, 47, 0.58);
-			backdrop-filter: blur(18px) saturate(135%);
-			-webkit-backdrop-filter: blur(18px) saturate(135%);
-			border-color: rgba(241, 228, 199, 0.18);
-			box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+		[data-testid="stChatMessage"],
+		[data-testid="stChatInput"] > div {
+			background: linear-gradient(145deg,
+				rgba(58, 62, 60, 0.58), rgba(37, 39, 42, 0.48));
+			backdrop-filter: blur(22px) saturate(150%);
+			-webkit-backdrop-filter: blur(22px) saturate(150%);
+			border: 1px solid rgba(241, 228, 199, 0.22);
+			border-radius: 0.55rem;
+			box-shadow:
+				inset 0 1px rgba(255, 255, 255, 0.08),
+				0 10px 28px rgba(0, 0, 0, 0.14);
+		}
+
+		/* Let the glass treatment show through the expander header and body. */
+		[data-testid="stExpander"] summary,
+		[data-testid="stExpander"] details > div {
+			background: transparent;
 		}
 
 		/* Keep the fixed status bar consistent with the glass surfaces. */
 		.boo-status-bar {
-			background: rgba(27, 27, 27, 0.78);
-			backdrop-filter: blur(18px) saturate(135%);
-			-webkit-backdrop-filter: blur(18px) saturate(135%);
-			border-top-color: rgba(241, 228, 199, 0.22);
+			background: rgba(27, 27, 27, 0.70);
+			backdrop-filter: blur(22px) saturate(150%);
+			-webkit-backdrop-filter: blur(22px) saturate(150%);
+			border-top-color: rgba(241, 228, 199, 0.24);
 		}
 		</style>
 		""", unsafe_allow_html=True )
