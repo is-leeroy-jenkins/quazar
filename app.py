@@ -864,6 +864,27 @@ def inject_glass_css( ) -> None:
 			background: transparent;
 		}
 
+		/* Give controls inside expanders a visible glass fill and accent border. */
+		[data-testid="stExpander"] button[data-testid^="stBaseButton-"] {
+			background: linear-gradient(135deg,
+				rgba(47, 55, 47, 0.94), rgba(35, 39, 35, 0.90));
+			color: #F1E4C7;
+			border: 1px solid rgba(255, 204, 1, 0.42);
+			border-radius: 0.35rem;
+			box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+		}
+
+		[data-testid="stExpander"] button[data-testid^="stBaseButton-"]:hover {
+			background: linear-gradient(135deg,
+				rgba(58, 70, 55, 0.98), rgba(42, 48, 40, 0.94));
+			border-color: rgba(255, 204, 1, 0.72);
+		}
+
+		[data-testid="stExpander"] button[data-testid^="stBaseButton-"]:focus-visible {
+			outline: 2px solid #FFCC01;
+			outline-offset: 2px;
+		}
+
 		/* Keep the fixed status bar consistent with the glass surfaces. */
 		.boo-status-bar {
 			background: rgba(27, 27, 27, 0.70);
