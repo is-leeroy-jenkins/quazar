@@ -901,6 +901,8 @@ def inject_glass_css( ) -> None:
 		[data-testid="stTextInput"] [data-baseweb="input"]:focus-within,
 		[data-testid="stTextArea"] [data-baseweb="textarea"]:hover,
 		[data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within,
+		[data-testid="stTextAreaRootElement"]:hover,
+		[data-testid="stTextAreaRootElement"]:focus-within,
 		[data-testid="stNumberInput"] [data-baseweb="input"]:hover,
 		[data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
 		[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
@@ -924,6 +926,7 @@ def inject_glass_css( ) -> None:
 
 		/* Keep text-entry fields on the same dark surface as the chat input. */
 		[data-testid="stTextArea"] [data-baseweb="textarea"],
+		[data-testid="stTextAreaRootElement"],
 		[data-testid="stTextArea"] textarea,
 		[data-testid="stChatInput"] [data-baseweb="textarea"],
 		[data-testid="stChatInput"] textarea {
@@ -939,39 +942,40 @@ def inject_glass_css( ) -> None:
 			outline-color: #FFCC01 !important;
 		}
 
-		/* Keep tab text gold when selected, hovered, or keyboard-focused. */
-		[data-testid="stTabs"] [role="tab"],
-		[data-testid="stTabs"] [data-baseweb="tab"] {
+		/* Match selected, hovered, and focused React Aria tab states to gold. */
+		[data-testid="stTabs"] [role="tab"] {
 			color: #F1E4C7 !important;
 		}
 
-		[data-testid="stTabs"] [role="tab"][aria-selected="true"],
-		[data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
-		[data-testid="stTabs"] [role="tab"]:hover,
-		[data-testid="stTabs"] [role="tab"]:hover *,
+		[data-testid="stTabs"] [role="tab"][data-selected],
+		[data-testid="stTabs"] [role="tab"][data-selected] *,
+		[data-testid="stTabs"] [role="tab"][data-hovered],
+		[data-testid="stTabs"] [role="tab"][data-hovered] *,
+		[data-testid="stTabs"] [role="tab"][data-focus-visible],
+		[data-testid="stTabs"] [role="tab"][data-focus-visible] *,
 		[data-testid="stTabs"] [role="tab"]:focus,
 		[data-testid="stTabs"] [role="tab"]:focus *,
 		[data-testid="stTabs"] [role="tab"]:focus-visible,
-		[data-testid="stTabs"] [role="tab"]:focus-visible *,
-		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"],
-		[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] *,
-		[data-testid="stTabs"] [data-baseweb="tab"]:hover,
-		[data-testid="stTabs"] [data-baseweb="tab"]:hover *,
-		[data-testid="stTabs"] [data-baseweb="tab"]:focus,
-		[data-testid="stTabs"] [data-baseweb="tab"]:focus *,
-		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible,
-		[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible * {
+		[data-testid="stTabs"] [role="tab"]:focus-visible * {
 			color: #FFCC01 !important;
 			-webkit-text-fill-color: #FFCC01 !important;
 		}
 
-		[data-testid="stTabs"] [role="tab"]:focus,
-		[data-testid="stTabs"] [role="tab"]:focus-visible,
+		[data-testid="stTabs"] [role="tab"][data-selected] .react-aria-SelectionIndicator {
+			background-color: #FFCC01 !important;
+		}
+
+		[data-testid="stTabs"] [role="tab"][data-focus-visible] {
+			box-shadow: 0 0 0 2px rgba(255, 204, 1, 0.55) !important;
+		}
+
+		/* Support tab markup from older Streamlit releases as well. */
+		[data-testid="stTabs"] button[aria-selected="true"],
+		[data-testid="stTabs"] button:hover,
 		[data-testid="stTabs"] button:focus,
 		[data-testid="stTabs"] button:focus-visible {
-			outline: 2px solid #FFCC01 !important;
-			outline-offset: 2px;
-			box-shadow: none !important;
+			color: #FFCC01 !important;
+			-webkit-text-fill-color: #FFCC01 !important;
 		}
 
 		[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
