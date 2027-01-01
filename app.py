@@ -887,7 +887,9 @@ def inject_glass_css( ) -> None:
 		[data-testid="stTextInput"] [data-baseweb="input"],
 		[data-testid="stTextArea"] [data-baseweb="textarea"],
 		[data-testid="stNumberInput"] [data-baseweb="input"],
-		[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+		[data-testid="stSelectbox"] [role="group"],
+		[data-testid="stSelectbox"] [data-focus-within],
+		[data-testid="stSelectbox"] [data-invalid],
 		[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
 		[data-testid="stChatInput"] > div,
 		[data-testid="stChatInput"] [data-baseweb="textarea"],
@@ -905,8 +907,11 @@ def inject_glass_css( ) -> None:
 		[data-testid="stTextAreaRootElement"]:focus-within,
 		[data-testid="stNumberInput"] [data-baseweb="input"]:hover,
 		[data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
-		[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
-		[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+		[data-testid="stSelectbox"] [role="group"]:hover,
+		[data-testid="stSelectbox"] [role="group"][data-focus-within],
+		[data-testid="stSelectbox"] [role="group"][data-invalid],
+		[data-testid="stSelectbox"] [data-focus-within],
+		[data-testid="stSelectbox"] [data-invalid],
 		[data-testid="stMultiSelect"] [data-baseweb="select"] > div:hover,
 		[data-testid="stMultiSelect"] [data-baseweb="select"] > div:focus-within,
 		[data-testid="stChatInput"]:hover > div,
@@ -987,6 +992,7 @@ def inject_glass_css( ) -> None:
 			box-shadow: 0 0 0 2px rgba(255, 204, 1, 0.32) !important;
 		}
 
+		[data-testid="stSlider"] [data-testid="stSliderThumbValue"],
 		[data-testid="stSlider"] [data-testid="stThumbValue"] {
 			color: #FFCC01 !important;
 		}
